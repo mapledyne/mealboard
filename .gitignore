@@ -56,5 +56,29 @@ docs/_build/
 # PyBuilder
 target/
 
+# Virtual environments
+.venv/
+venv/
+
+# Secrets / local configuration
 .env
+.env.*
+!.env.example
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor / OS files
+.vscode/*
+!.vscode/launch.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Downloaded recipes
 recipes/
