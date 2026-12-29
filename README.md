@@ -38,6 +38,26 @@ Recipe photos are saved in `recipes/images`. Each recipe's JSON file gets a `pho
 
 Photos are only downloaded when they're missing or their link has changed. Broken links are listed at the end of the run and tried again after a week, or sooner with `--full`. To skip photos, use `--no-images`.
 
+### Meal plan and recipe summary
+Each run also writes two CSV files, which open directly in Excel:
+
+* `mealplan/mealplan.csv`: your whole meal calendar, with one row per item.
+* `mealplan/recipes.csv`: one row per recipe currently in Mealboard, with its categories, rating, times, servings and ingredient names. Blank ratings, times and servings mean Mealboard has no value.
+
+Both files are overwritten each run, so don't keep your own edits in them. If the meal calendar can't be downloaded, the existing `mealplan.csv` is kept. Close the files in Excel before running, or they can't be updated.
+
+The run also lists planned recipes that don't match a current recipe, which usually means the recipe was renamed or deleted.
+
+### Meal planning brief
+Each run also writes `mealplan/brief.md`, a short summary for an AI to plan meals from. The brief is based on the day it's written, so to refresh it from the saved CSV files without logging in or downloading anything, run:
+
+`python3 mealboard.py --plan-brief`
+
+The brief covers what's already planned, recent meals, weekday and category patterns, favorites that are due again, a few forgotten favorites, seasonal recipes, common pairings and untried recipes. Its lists are shortened if needed to stay under about 5,000 tokens.
+
+### Recipes to check
+Each run ends with a list of saved recipes that may need fixing in Mealboard: garbled characters, directions that may have been cut off (8000 characters or more), missing directions or ingredients, unreadable files and leftover HTML code. It covers every recipe currently in Mealboard, even when there's nothing new to download. This is only a report, so no recipes are changed or skipped.
+
 ### Warnings:
 This doesn't well handle unexpected situations yet. Feel free to fix and make a PR for it, or I'll get to it eventually. For now:
 

@@ -80,5 +80,6 @@ Thumbs.db
 # Claude Code local settings
 .claude/settings.local.json
 
-# Downloaded recipes
+# Downloaded recipes and meal plan
 recipes/
+mealplan/
